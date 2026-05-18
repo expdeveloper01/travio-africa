@@ -1,65 +1,92 @@
-import Image from "next/image";
+import {
+  pickupTours,
+  recommendedTours,
+  topRatedTours,
+  leisureTours,
+  destinations,
+} from "@/lib/data/homepage";
+import { HeroSection } from "@/components/sections/HeroSection";
+import { TourCarouselSection } from "@/components/homepage/TourCarouselSection";
+import { DestinationsSection } from "@/components/homepage/DestinationsSection";
+import { SidebarPanel } from "@/components/homepage/SidebarPanel";
+import { NewsletterSection } from "@/components/homepage/NewsletterSection";
+import { FeaturesSection } from "@/components/homepage/FeaturesSection";
+import { ExploreMoreSection } from "@/components/homepage/ExploreMoreSection";
+import { Footer } from "@/components/homepage/Footer";
 
-export default function Home() {
+export default async function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+    <div className="min-h-screen overflow-x-hidden bg-[color:var(--page-bg)]">
+      {/* Hero Section */}
+      <HeroSection locale="en" pickupTours={pickupTours} />
+
+      {/* Main Content */}
+      <main className="mx-auto max-w-[1520px] overflow-x-hidden px-4 pb-[3.4rem] pt-[1.4875rem] sm:px-6 sm:pb-14 md:pt-6 xl:pt-5">
+        <div className="grid gap-5 md:gap-8 xl:grid-cols-[minmax(0,1fr)_430px] xl:gap-7">
+          {/* Left Column - Tour Sections */}
+          <div className="min-w-0 space-y-[1.7rem] md:space-y-6 xl:space-y-5">
+            {/* Featured Tours */}
+            <TourCarouselSection
+              id="tours"
+              title="Featured Tours"
+              items={pickupTours}
+              locale="en"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+            <div className="space-y-[1.7rem] pt-0 md:space-y-6 md:pt-4 xl:space-y-4 xl:pt-5">
+              {/* Destinations Section */}
+              <DestinationsSection destinations={destinations} locale="en" />
+
+              {/* Recommended Tours */}
+              <TourCarouselSection
+                id="recommended"
+                title="Recommended for You"
+                items={recommendedTours}
+                locale="en"
+              />
+
+              {/* Top Rated Tours */}
+              <TourCarouselSection
+                id="deals"
+                title="Top Rated Experiences"
+                items={topRatedTours}
+                locale="en"
+              />
+
+              {/* Leisure Tours */}
+              <TourCarouselSection
+                id="leisure"
+                title="Likely to Sell Out"
+                items={leisureTours}
+                locale="en"
+              />
+            </div>
+          </div>
+
+          {/* Right Column - Sidebar */}
+          <div className="min-w-0 pt-5 md:pt-6 xl:pt-4">
+            <SidebarPanel locale="en" />
+          </div>
         </div>
       </main>
+
+      {/* Newsletter Section */}
+      <div className="mx-auto max-w-[1520px] px-4 sm:px-6">
+        <NewsletterSection />
+      </div>
+
+      {/* Features Section */}
+      <div className="mx-auto mb-[3.4rem] max-w-[1520px] px-4 sm:px-6 md:mb-14">
+        <FeaturesSection />
+      </div>
+
+      {/* Explore More Section */}
+      <div className="mb-[3.4rem] md:mb-14">
+        <ExploreMoreSection />
+      </div>
+
+      {/* Footer */}
+      <Footer locale="en" />
     </div>
   );
 }
